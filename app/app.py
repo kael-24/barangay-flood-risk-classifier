@@ -92,7 +92,8 @@ PAGE_CSS = """<style>
 /* Page width and side spacing, shared with the header so they line up. */
 [data-testid="stMain"] {overflow-x: hidden;}
 [data-testid="stMainBlockContainer"] {padding: 0 2rem 3rem 2rem; max-width: 1250px;}
-header[data-testid="stHeader"] {background: transparent;}
+header[data-testid="stHeader"] {background: transparent; pointer-events: none;}
+header[data-testid="stHeader"] button, header[data-testid="stHeader"] a, header[data-testid="stHeader"] [role="button"], [data-testid="stMainMenu"] {pointer-events: auto;}
 [data-testid="stMainMenu"] button, [data-testid="stMainMenu"] svg {color: #FFFFFF;}
 /* Navy header across the full width, with a gold line under it. */
 .st-key-app_header {background: NAVY; border-bottom: 3px solid GOLD;
