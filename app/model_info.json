@@ -1,0 +1,137 @@
+{
+  "model_name": "Random Forest",
+  "sklearn_version": "1.9.0",
+  "risk_order": [
+    "Low",
+    "Moderate",
+    "High",
+    "Severe"
+  ],
+  "decision_threshold": 0.4,
+  "train_rows": 1440,
+  "test_rows": 360,
+  "cv_macro_f1": 0.5629941917971446,
+  "test_metrics": {
+    "accuracy": 0.6056,
+    "precision_macro": 0.5366,
+    "recall_macro": 0.5512,
+    "f1_macro": 0.5333,
+    "roc_auc_macro_ovr": 0.8182,
+    "high_severe_recall": 0.5283
+  },
+  "per_class_recall": {
+    "Low": 0.8333,
+    "Moderate": 0.3148,
+    "High": 0.5738,
+    "Severe": 0.4828
+  },
+  "reference_values": {
+    "elevation_m": 19.6,
+    "dist_to_river_m": 902.5,
+    "dist_to_coast_m": 2926.0,
+    "rainfall_24h_mm": 105.0,
+    "drainage_condition": "Fair",
+    "impervious_surface_ratio": 0.39,
+    "soil_type": "Clay",
+    "population_density": 1886.0,
+    "slope_deg": 3.5,
+    "high_tide_during_rain": 0.0,
+    "past_flood_events_5yr": 1.0
+  },
+  "training_ranges": {
+    "elevation_m": [
+      0.7,
+      114.3
+    ],
+    "dist_to_river_m": [
+      20.0,
+      5390.0
+    ],
+    "dist_to_coast_m": [
+      50.0,
+      22080.0
+    ],
+    "rainfall_24h_mm": [
+      8.0,
+      450.0
+    ],
+    "impervious_surface_ratio": [
+      0.0,
+      0.96
+    ],
+    "population_density": [
+      50.0,
+      40000.0
+    ],
+    "slope_deg": [
+      0.0,
+      32.2
+    ],
+    "past_flood_events_5yr": [
+      0.0,
+      7.0
+    ],
+    "high_tide_during_rain": [
+      0.0,
+      1.0
+    ]
+  },
+  "categories": {
+    "drainage_condition": [
+      "Good",
+      "Fair",
+      "Poor"
+    ],
+    "soil_type": [
+      "Clay",
+      "Loam",
+      "Sandy"
+    ]
+  },
+  "top_features": [
+    "rainfall_24h_mm",
+    "elevation_m",
+    "drainage_condition",
+    "dist_to_river_m",
+    "soil_type"
+  ],
+  "permutation_importance": {
+    "rainfall_24h_mm": 0.143,
+    "elevation_m": 0.0891,
+    "drainage_condition": 0.0829,
+    "dist_to_river_m": 0.0649,
+    "soil_type": 0.0544,
+    "high_tide_during_rain": 0.0323,
+    "past_flood_events_5yr": 0.0275,
+    "slope_deg": 0.0174,
+    "impervious_surface_ratio": 0.0138,
+    "dist_to_coast_m": 0.0069,
+    "population_density": 0.0022
+  },
+  "confusion_matrix": [
+    [
+      135,
+      18,
+      9,
+      0
+    ],
+    [
+      37,
+      34,
+      30,
+      7
+    ],
+    [
+      3,
+      14,
+      35,
+      9
+    ],
+    [
+      0,
+      0,
+      15,
+      14
+    ]
+  ]
+}

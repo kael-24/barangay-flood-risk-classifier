@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Editor / OS / Office temp files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Keep model artifacts, data, and Streamlit config tracked
+!app/flood_model.joblib
+!app/model_info.json
+!.streamlit/config.toml

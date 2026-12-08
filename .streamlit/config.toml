@@ -1,0 +1,23 @@
+[client]
+# Never show raw error details or stack traces to users.
+showErrorDetails = "none"
+# Hide developer buttons such as Deploy. Viewers keep the Settings menu for light or dark mode.
+toolbarMode = "viewer"
+
+[theme]
+font = "sans serif"
+
+# Viewers can switch between these two from the menu at the top right, under Settings.
+[theme.light]
+primaryColor = "#1A3A6B"
+backgroundColor = "#F7F7F5"
+secondaryBackgroundColor = "#EEEEEA"
+textColor = "#1B1B1B"
+borderColor = "#D9DCE0"
+
+[theme.dark]
+primaryColor = "#8FB3E8"
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
+textColor = "#E5E7EB"
+borderColor = "#334155"
