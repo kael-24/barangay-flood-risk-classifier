@@ -109,10 +109,10 @@ header[data-testid="stHeader"] button, header[data-testid="stHeader"] button *, 
 .st-key-app_header a:hover {background: rgba(255,255,255,0.12);}
 .st-key-app_header .st-key-nav_on a {background: #FFFFFF;}
 .st-key-app_header .st-key-nav_on a p {color: NAVY !important; font-weight: 600;}
-/* Cards: every bordered container whose key starts with card_. */
-[class*="st-key-card_"] {background: CARD; border-radius: 6px;}
-/* Score boxes get the card fill and small capital labels. */
-[data-testid="stMetric"] {background: CARD;}
+/* Cards: tint from currentColor so light/dark toggles stay readable immediately without a rerun. */
+[class*="st-key-card_"] {background: color-mix(in srgb, currentColor 4%, transparent); border-radius: 6px;}
+/* Score boxes get the same theme-adaptive fill and small capital labels. */
+[data-testid="stMetric"] {background: color-mix(in srgb, currentColor 4%, transparent);}
 [data-testid="stMetricLabel"] p {text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.04em;}
 /* Numbered circles on section titles. */
 .num {display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem;
@@ -177,7 +177,7 @@ def page_css():
     colors = palette()
     num_text = "#FFFFFF" if colors is COLORS["light"] else "#0F172A"
     css = PAGE_CSS
-    for name, value in [("NAVY", NAVY), ("GOLD", GOLD), ("CARD", colors["card"]), ("ACCENT", colors["accent"]),
+    for name, value in [("NAVY", NAVY), ("GOLD", GOLD), ("ACCENT", colors["accent"]),
                         ("NUMTEXT", num_text)]:
         css = css.replace(name, value)
     st.markdown(css, unsafe_allow_html=True)
@@ -253,7 +253,9 @@ def level_bar_chart(values, title, fmt=".0%", height=170):
         color=alt.Color("Level:N", scale=alt.Scale(domain=RISK_ORDER, range=[colors[l] for l in RISK_ORDER]),
                         legend=None),
         tooltip=["Level", alt.Tooltip("Value:Q", format=fmt)])
-    labels = base.mark_text(align="left", dx=4, color=colors["text"]).encode(text=alt.Text("Value:Q", format=fmt))
+    # Mid-slate label color stays readable on both light and dark chart canvases before a rerun.
+    labels = base.mark_text(align="left", dx=4, color="#767E8A", fontWeight=600).encode(
+        text=alt.Text("Value:Q", format=fmt))
     return (bars + labels).properties(height=height)
 
 
