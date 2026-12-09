@@ -1,6 +1,6 @@
 # Barangay Flood Risk Classifier
 
-[Live App: https://.streamlit.app](https://barangay-flood-risk-classifier.streamlit.app/)
+**Live App:** https://barangay-flood-risk-classifier.streamlit.app/
 
 A Streamlit app that estimates the flood risk level of a barangay, Low, Moderate, High or Severe, from 11 inputs such as rainfall, elevation and drainage. Built for the CS 105 Practical Machine Learning final project, BSCS 4A, ISAT U.
 

@@ -92,13 +92,15 @@ PAGE_CSS = """<style>
 /* Page width and side spacing, shared with the header so they line up. */
 [data-testid="stMain"] {overflow-x: hidden;}
 [data-testid="stMainBlockContainer"] {padding: 0 2rem 3rem 2rem; max-width: 1250px;}
-header[data-testid="stHeader"] {background: transparent; pointer-events: none;}
-header[data-testid="stHeader"] button, header[data-testid="stHeader"] a, header[data-testid="stHeader"] [role="button"], [data-testid="stMainMenu"] {pointer-events: auto;}
-[data-testid="stMainMenu"] button, [data-testid="stMainMenu"] svg {color: #FFFFFF;}
+/* Keep Streamlit's top toolbar (Share, star, GitHub, menu) in a matching navy strip at the top
+   with empty areas click-through; .st-key-app_header adds top padding so nav links sit below it. */
+header[data-testid="stHeader"] {background: NAVY !important; pointer-events: none !important;}
+header[data-testid="stHeader"] * {pointer-events: none !important;}
+header[data-testid="stHeader"] button, header[data-testid="stHeader"] button *, header[data-testid="stHeader"] a, header[data-testid="stHeader"] a *, header[data-testid="stHeader"] [role="button"], header[data-testid="stHeader"] [role="button"] * {pointer-events: auto !important; color: #FFFFFF !important;}
 /* Navy header across the full width, with a gold line under it. */
 .st-key-app_header {background: NAVY; border-bottom: 3px solid GOLD;
     width: 100vw !important; max-width: none !important; margin: -1rem 0 0.6rem calc(50% - 50vw);
-    padding: 0.9rem max(3.5rem, calc(50vw - 625px + 2rem)) 1rem max(2rem, calc(50vw - 625px + 2rem));}
+    padding: 4.2rem max(2rem, calc(50vw - 625px + 2rem)) 1.1rem max(2rem, calc(50vw - 625px + 2rem));}
 .st-key-app_header p {margin: 0;}
 .st-key-app_header .kicker {font-size: 0.7rem; letter-spacing: 0.08em; color: #C9D4E6; line-height: 1.4;}
 .st-key-app_header .title {font-size: 1.25rem; font-weight: 600; color: #FFFFFF; line-height: 1.3;}
